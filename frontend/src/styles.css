@@ -110,6 +110,23 @@ textarea {
 }
 .dashboard-card {
   min-width: 0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.dashboard-page h1 {
+  color: #0f172a;
+  font-size: clamp(26px, 2.4vw, 32px);
+  letter-spacing: -0.035em;
+}
+.dashboard-page a {
+  text-decoration: none;
+}
+.dashboard-page a:hover {
+  color: #45207e;
+}
+.dashboard-page a:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 .dashboard-heading,
 .dashboard-card-heading,
@@ -122,7 +139,7 @@ textarea {
   gap: 16px;
 }
 .dashboard-heading {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 .dashboard-heading h1,
 .dashboard-card-heading h2 {
@@ -133,6 +150,9 @@ textarea {
 .dashboard-alert p {
   margin: 6px 0 0;
   color: #64748b;
+}
+.dashboard-subtitle {
+  font-size: 15px;
 }
 .dashboard-actions {
   flex-shrink: 0;
@@ -161,6 +181,13 @@ textarea {
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   background: white;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.dashboard-stat-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+  transform: translateY(-2px);
 }
 .dashboard-stat-warning {
   border-color: #fbbf24;
@@ -183,6 +210,11 @@ textarea {
 .dashboard-card-heading a {
   color: #5b2ca0;
   font-size: 14px;
+  font-weight: 600;
+}
+.dashboard-stat-card a:hover,
+.dashboard-card-heading a:hover {
+  color: #45207e;
 }
 .dashboard-alert {
   margin-top: 16px;
@@ -219,6 +251,12 @@ textarea {
 .dashboard-table-wrapper th,
 .dashboard-table-wrapper td {
   padding: 11px 12px;
+}
+.dashboard-table-wrapper th {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
 }
 .dashboard-workload-list {
   display: grid;
@@ -449,5 +487,14 @@ th {
   .visit-form .form-error,
   .visit-form button {
     grid-column: 1;
+  }
+
+  @media (min-width: 761px) and (max-width: 1050px) {
+    .dashboard-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dashboard-content-grid {
+      grid-template-columns: 1fr;
+    }
   }
 }
