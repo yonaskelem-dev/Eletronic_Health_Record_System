@@ -1,0 +1,12 @@
+ehr.db
+backend/.venv/
+*.egg-info/
+backend/__pycache__/
+backend/app/**/__pycache__/
+frontend/node_modules/
+frontend/dist/
+.env
+.env.*
+!.env.example
+
+frontend/tsconfig.tsbuildinfo
